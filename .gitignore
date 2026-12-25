@@ -1,0 +1,7 @@
+brain/dl/
+brain/masks.npz
+speech/model/
+speech/speech.json
+__pycache__/
+.venv/
+patient/dl

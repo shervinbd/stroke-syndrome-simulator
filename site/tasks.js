@@ -1,0 +1,32 @@
+// Bedside tasks that separate look-alike deficits: reading, attention and fine hand control.
+// Reading times and tap patterns are illustrative, not measurements.
+let cutVariant=true;
+function drawTasks(el,S,wrap,title){
+  wrap.style.display=S&&S.task?'':'none';if(!S||!S.task)return;
+  const R=S.side==='R',i=R?'right':'left',c=R?'left':'right',Up=w=>w[0].toUpperCase()+w.slice(1);
+  const card=(h,body,mine)=>`<div><h3>${h}${mine?'<small>This patient</small>':''}</h3>${body}</div>`;
+  if(S.task==='read'){title.textContent='Reading: field cut or alexia?';
+    const row=(w,t,txt)=>`<div class="rw" style="--d:${t}s"><b>${w}</b><div><i style="width:${t/9*100}%"></i>${txt}</div></div>`;
+    const hemi=row('CAT',.6,'"Cat."')+row('HOUSE',.7,'"House."')+row('HOSPITAL',.9,'"Hospital."')+row('A line of text',6.5,R?'Slow. Loses the start of each new line, then finds it.':'Slow. Stops short of the end of each line, then hunts for the rest.');
+    const alex=row('CAT',2.2,'"C… A… T. Cat."')+row('HOUSE',4,'"H… O… U… S… House?"')+row('HOSPITAL',8,'"H… O… S… Hostel?" Wrong.')+row('A line of text',9,'Cannot get through it.');
+    el.innerHTML=`<p class="cap" style="font-size:16px;max-width:70ch">The same words are shown inside the half of vision that still works, so a missed word cannot be blamed on the field cut. Bars show reading time.</p><div class="tko"><button id="tkgo">Run the reading test</button></div><div class="tk" id="tkr">${card('Hemianopia, reading network spared',hemi+`<p><b>Writes a sentence:</b> normal. <b>Reads it back:</b> yes, slowly.</p>`,S.id==='pca')}${card('Alexia without agraphia (left lesion)',alex+`<p><b>Writes a sentence:</b> normal. <b>Reads it back:</b> cannot.</p>`,S.id==='alexia')}</div><p style="max-width:75ch;margin-top:18px">Single words tell them apart. With a field cut alone each word is read at once and only lines are slow. In pure alexia time grows with every letter and errors appear. When both are present, the field cut adds to the word problem.</p>`;
+    el.querySelector('#tkgo').onclick=()=>{const r=el.querySelector('#tkr');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}}
+  if(S.task==='neglect'){title.textContent='Four separate questions about the left side';
+    const eye=(l,r)=>`<svg viewBox="0 0 400 130" role="img" aria-label="Target shown ${l&&r?'on both sides':l?'on the left':'on the right'}"><rect width="400" height="130" fill="#0f2b30"/><path d="M192 65h16M200 57v16" stroke="#fff" stroke-width="3"/>${l?`<circle cx="70" cy="65" r="13" fill="${l===1?'#ffd23d':'none'}" stroke="#ffd23d" stroke-width="3" ${l===1?'':'stroke-dasharray="5 5"'}/>`:''}${r?'<circle cx="330" cy="65" r="13" fill="#ffd23d"/>':''}</svg>`;
+    let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;let m='';
+    for(let y=0;y<5;y++)for(let x=0;x<10;x++){const X=22+x*39.5+rnd()*10-5,Y=20+y*31+rnd()*8-4,t=(x*3+y*5)%7<3;m+=t?`<path d="M${X-8} ${Y+7}L${X} ${Y-9}L${X+8} ${Y+7}Z" fill="none" stroke="#26393d" stroke-width="2"/>${x>5||x===5&&y%2?`<path d="M${X-11} ${Y+9}L${X+11} ${Y-10}" stroke="#d3202f" stroke-width="3"/>`:''}`:`<circle cx="${X}" cy="${Y}" r="7.5" fill="none" stroke="#26393d" stroke-width="2"/>`}
+    const cv=cutVariant;
+    el.innerHTML=`<p class="cap" style="font-size:16px;max-width:70ch">A field cut, extinction, neglect and unawareness can each occur alone. Test them one at a time.</p><div class="tko" role="group" aria-label="Choose the case"><button data-c="1" aria-pressed="${cv}">This patient: field cut present</button><button data-c="0" aria-pressed="${!cv}">Same stroke, fields spared</button></div><div class="tk">
+    ${card('1. Is a single target detected?',eye(cv?2:1,0)+`<p>Eyes on the cross, one target at a time. Right: seen. Left: <b class="${cv?'bad2':''}">${cv?'missed every time':'seen'}</b>.</p>`)}
+    ${card('2. Does competition matter?',eye(2,1)+(cv?'<p><b>Cannot be judged by vision.</b> Single left targets are already missed. Test extinction by touch or hearing only if single stimuli there are detected.</p>':'<p>Both at once: only the right one is reported. <b class="bad2">Visual extinction.</b></p>'))}
+    ${card('3. Is exploration biased?',`<svg viewBox="0 0 400 165" role="img" aria-label="Cancellation sheet with triangles crossed out only on the right"><rect width="400" height="165" fill="#fff"/>${m}</svg><p>"Cross out every triangle." Head and eyes are free to move, yet <b class="bad2">the left half is left undone</b>. Watch a second, everyday task too, such as eating or dressing.</p>`)}
+    ${card('4. Is the patient aware?','<div class="say"><div><p>Is your left arm weak?</p><p>"No, it is fine."</p></div><div><p>Lift it for me. (It stays on the bed.) Is it weak?</p><p>"I lifted it. I am just tired."</p></div></div><p>Asking again after a witnessed attempt shows whether <b class="bad2">unawareness</b> corrects itself.</p>')}</div>`;
+    el.querySelector('.tko').onclick=e=>{const b=e.target.closest('button');if(b){cutVariant=b.dataset.c==='1';drawTasks(el,S,wrap,title)}}}
+  if(S.task==='taps'){title.textContent='Clumsy hand or ataxic hemiparesis?';
+    const line=(a,lab)=>`<svg viewBox="0 0 400 34" role="img" aria-label="${lab}"><rect width="400" height="34" fill="var(--soft)"/>${a.map(([x,h])=>`<path d="M${x} 29V${29-h}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg>`;
+    const ok=[...Array(19)].map((_,k)=>[12+k*21,20]),bad=[[14,18],[52,12],[80,16],[131,8],[160,14],[214,11],[243,6],[300,13],[334,8],[384,10]],at=[[12,20],[36,9],[47,22],[88,14],[103,24],[150,10],[163,21],[203,16],[251,24],[264,8],[312,19],[352,23],[368,10]];
+    const p=(t,s,a)=>`<p><b>${t}</b> ${a}</p>${s}`;
+    el.innerHTML=`<p class="cap" style="font-size:16px;max-width:70ch">Each mark is one finger tap. Even spacing and height mean good control.</p><div class="tk">
+    ${card('Dysarthria-clumsy hand',p(Up(i)+' hand:',line(ok,'Fast, even taps'),'fast and even')+p(Up(c)+' hand:',line(bad,'Slow, sparse taps'),'slow and small')+`<p><b>Power:</b> near normal. <b>Heel to shin:</b> normal. <b>Handwriting:</b> cramped and slow. <b>Speech:</b> slurred.</p>`,S.id==='dysarthria-clumsy-hand')}
+    ${card('Ataxic hemiparesis',p(Up(i)+' hand:',line(ok,'Fast, even taps'),'fast and even')+p(Up(c)+' hand:',line(at,'Taps uneven in time and height'),'uneven in time and height')+`<p><b>Power:</b> {c} leg weaker than arm. <b>Heel to shin:</b> wavers more than the weakness explains. <b>Speech:</b> may be slurred.</p>`.replace('{c}',c),S.id==='ataxic-hemiparesis')}</div>`}
+}
