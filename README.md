@@ -59,10 +59,11 @@ In `site/index.html`, change the `?v=` number on every script when a script or a
 - The patient is a computer model with an invented face, not a real person. The severity of each sign is illustrative.
 - The voices are computer-made to show the pattern of each disorder. They are not recordings of patients.
 - The content was revised after a written scientific review, and every syndrome now has at least one reference. The references do not cover every statement.
+- This educational resource was developed with AI-assisted content creation and software development. Simulated annotations are educational representations and are not diagnostic ground truth.
 
-## Copyright and credits
+## Copyright and reuse
 
-Copyright © 2026 Shervin Badihian. Some files hold both code and content, so the split is by kind of material:
+© 2026 Shervin Badihian. Open for reuse. Some files hold both code and content, so the split is by kind of material:
 
 | Material | Licence |
 | --- | --- |
