@@ -24,7 +24,7 @@ Then open http://localhost:8000. It needs an internet connection for three.js (c
 | `site/` | The finished page. No build step is needed to run it. |
 | `index.html`, `.nojekyll` | Let GitHub Pages open `site/` from the short address |
 | `site/syndromes.js` | The 35 syndromes: lesion, artery, signs, references |
-| `site/notes.js` | The "For the neurologist" notes |
+| `site/notes.js` | The "Going deeper" notes |
 | `site/tasks.js` | Reading, neglect and finger-tap tests |
 | `site/brain3d.js`, `mri.js`, `patient.js`, `sections.js`, `app.js` | 3D brain, MRI viewer, patient, cross-sections, page logic |
 | `site/patient3d.js`, `face3d.js`, `body3d.js` | The 3D patient: rendering, face, body and bed |
