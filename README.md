@@ -58,7 +58,7 @@ In `site/index.html`, change the `?v=` number on every script when a script or a
 - Infarcts, arteries and pathways are idealised drawings placed on an average brain, not patient scans.
 - The patient is a computer model with an invented face, not a real person. The severity of each sign is illustrative.
 - The voices are computer-made to show the pattern of each disorder. They are not recordings of patients.
-- The content was revised after a written scientific review, and every syndrome now has at least one reference. The references do not cover every statement.
+- Every syndrome has at least one reference. The references do not cover every statement.
 - This educational resource was developed with AI-assisted content creation and software development. Simulated annotations are educational representations and are not diagnostic ground truth.
 
 ## Copyright and reuse
